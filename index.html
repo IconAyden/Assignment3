@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Author Network Visualization</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>Collaborative Research Network Explorer</h1>
+            <p>Discover connections and partnerships in academic research through interactive visualization</p>
+        </header>
+
+        <div class="main-content">
+            <div class="controls-panel">
+                <h3>Force Parameters</h3>
+
+                <div class="control-group">
+                    <label for="charge-slider">Many Body Charge: <span id="charge-value">-30</span></label>
+                    <input type="range" id="charge-slider" min="-200" max="-1" value="-30" step="1">
+                </div>
+
+                <div class="control-group">
+                    <label for="collide-slider">Collide Radius Factor: <span id="collide-value">4</span></label>
+                    <input type="range" id="collide-slider" min="1" max="10" value="4" step="0.5">
+                </div>
+
+                <div class="control-group">
+                    <label for="link-slider">Link Strength: <span id="link-value">0.1</span></label>
+                    <input type="range" id="link-slider" min="0" max="1" value="0.1" step="0.05">
+                </div>
+
+                <div class="legend">
+                    <h4>Top 10 Countries</h4>
+                    <div id="legend-content"></div>
+                    <div class="legend-item">
+                        <span class="legend-color" style="background-color: #A9A9A9;"></span>
+                        <span>Others</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="visualization-panel">
+                <svg id="network-svg"></svg>
+            </div>
+        </div>
+
+        <div id="tooltip" class="tooltip"></div>
+    </div>
+
+    <script src="network.js"></script>
+    <script>
+        d3.json("data_network.json").then(function(data) {
+            let svg = d3.select('#network-svg').attr("viewBox", "0 0 1200 800");
+            simulate(data, svg);
+        }).catch(function(error) {
+            console.error("Error loading data:", error);
+            document.body.innerHTML += "<p style='color: red; text-align: center; padding: 20px;'>Error loading data_network.json. Please ensure the file exists.</p>";
+        });
+    </script>
+</body>
+
+</html>
